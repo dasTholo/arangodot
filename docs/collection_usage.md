@@ -11,15 +11,10 @@ To use collections in Arangodot, you first need to establish a connection to you
 ### Establishing a Connection
 
 ```gdscript
-var connection = ArangoConnection.new()
-connection.set_host("http://localhost:8529")
-connection.set_database("your_database_name")
-connection.set_credentials("username", "password")
-
-if connection.arangodb_connect():
-	print("Connected to ArangoDB")
-else:
-	print("Connection failed")
+var http_req = HTTPRequest.new()
+add_child(http_req)
+var client = await ArangoClient.new(host, username, password, http_req)
+var sucess = client.connection.is_authenticated()
 ```
 
 ### Creating a Collection
@@ -27,13 +22,11 @@ else:
 To create a new collection, you can use the `ArangoCollection` class.
 
 ```gdscript
-var collection = ArangoCollection.new()
-collection.set_name("my_collection")
+var db = client.use_database("oepy_dialog")
 
-if collection.create(connection):
-	print("Collection created successfully")
-else:
-	print("Failed to create collection")
+# Eine Vertex-Collection erstellen (falls sie noch nicht existiert)
+var person_collection_result = await db.create_collection("persons", false)  # false = Dokument/Vertex-Collection
+print("Persons Collection erstellt/geöffnet: ", person_collection_result)
 ```
 
 ### Adding Documents

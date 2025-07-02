@@ -12,8 +12,6 @@ func _init(url: String = "", username: String = "", password: String = "", http_
 		var sucess = await self.connection.authenticate()
 		if sucess:
 			print("Connection to ArangoDB etablished")
-			var response = await self.connection.send_request("/_api/version", "GET")
-			print("Server-Version: ", response)
 		else:
 			push_error("Connections failed")
 	else:

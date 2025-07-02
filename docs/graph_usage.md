@@ -14,9 +14,9 @@ var graph_name = "my_graph"
 var result = graph_manager.create_graph(graph_name)
 
 if result:
-    print("Graph created successfully: ", graph_name)
+	print("Graph created successfully: ", graph_name)
 else:
-    print("Failed to create graph.")
+	print("Failed to create graph.")
 ```
 
 ## Adding Vertices
@@ -31,9 +31,9 @@ vertex.set_data({"name": "Vertex 1", "value": 100})
 var add_result = graph_manager.add_vertex(graph_name, vertex)
 
 if add_result:
-    print("Vertex added successfully.")
+	print("Vertex added successfully.")
 else:
-    print("Failed to add vertex.")
+	print("Failed to add vertex.")
 ```
 
 ## Adding Edges
@@ -50,9 +50,9 @@ edge.set_data({"relationship": "connected"})
 var edge_result = graph_manager.add_edge(graph_name, edge)
 
 if edge_result:
-    print("Edge added successfully.")
+	print("Edge added successfully.")
 else:
-    print("Failed to add edge.")
+	print("Failed to add edge.")
 ```
 
 ## Querying Graph Data
@@ -66,10 +66,10 @@ query.set_query("FOR v IN my_vertex_collection RETURN v")
 var query_result = query.execute()
 
 if query_result:
-    for vertex in query_result:
-        print("Vertex: ", vertex)
+	for vertex in query_result:
+		print("Vertex: ", vertex)
 else:
-    print("Query failed.")
+	print("Query failed.")
 ```
 
 ## Conclusion

@@ -10,8 +10,9 @@ func _ready():
 	# Initialisiere den ArangoDB-Client und stelle eine Verbindung her
 	Dotenv.load_('res://.env', false, false)
 	var host = OS.get_environment("HOST")
-	var username = OS.get_environment('USERNAME')
-	var password = OS.get_environment('PASSWORD')
+	var username = OS.get_environment("USERNAME")
+	var password = OS.get_environment("PASSWORD")
+	var database = OS.get_environment("DATABASE")
 
 	
 	var http_req = HTTPRequest.new()
@@ -22,7 +23,7 @@ func _ready():
 		print("juhuu")
 	
 	# Eine Datenbank auswählen
-	var db = client.use_database("oepy_dialog")
+	var db = client.use_database(database)
 	
 	# Eine Vertex-Collection erstellen (falls sie noch nicht existiert)
 	var person_collection_result = await db.create_collection("persons", false)  # false = Dokument/Vertex-Collection
@@ -76,5 +77,7 @@ func _ready():
 	
 	# Alle Personen abfragen
 	var all_persons = await client.get_vertices("persons")
-	print(all_persons + "\nAlle Personen:")
+	print("Alle Personen:")
+	for person in all_persons:
+		print(person)
 	
