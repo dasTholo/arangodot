@@ -16,21 +16,21 @@ func _init(data: Dictionary):
 
 # Creates a new document in the specified collection
 func create(collection_name: String) -> Dictionary:
-	var client = ArangoClient.new()
+	var client = await ArangoClient.new()
 	return client.create_document(collection_name, data)
 
 # Reads a document by its ID
 func read() -> Dictionary:
-	var client = ArangoClient.new()
+	var client = await ArangoClient.new()
 	return client.get_document(_id)
 
 # Updates the document with new data
 func update(new_data: Dictionary) -> Dictionary:
 	data = new_data
-	var client = ArangoClient.new()
+	var client = await ArangoClient.new()
 	return client.update_document(_id, data)
 
 # Deletes the document from the collection
 func delete() -> bool:
-	var client = ArangoClient.new()
+	var client = await ArangoClient.new()
 	return client.delete_document(_id)

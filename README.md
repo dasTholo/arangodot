@@ -23,7 +23,7 @@ Arangodot is a GDScript addon for Godot 4.4 that provides an interface between G
 3. Enable the plugin in the Godot editor by navigating to `Project` -> `Project Settings` -> `Plugins` and toggling the Arangodot plugin to "Active".
 
 ## Usage
-res://docs/getting_started.md
+
 ### Connecting to ArangoDB
 
 To connect to an ArangoDB instance, you can use the `ArangoClient` class. Here is a simple example:

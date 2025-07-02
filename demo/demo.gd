@@ -8,10 +8,15 @@ func _ready():
 	# Hole den existierenden HTTPRequest-Node
 	
 	# Initialisiere den ArangoDB-Client und stelle eine Verbindung her
+	Dotenv.load_('res://.env', false, false)
+	var host = OS.get_environment("HOST")
+	var username = OS.get_environment('USERNAME')
+	var password = OS.get_environment('PASSWORD')
+
 	
 	var http_req = HTTPRequest.new()
 	add_child(http_req)
-	var client = await ArangoClient.new("http://localhost:8529", "username", "password", http_req)
+	var client = await ArangoClient.new(host, username, password, http_req)
 	var sucess = client.connection.is_authenticated()
 	if sucess:
 		print("juhuu")
