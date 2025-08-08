@@ -1,4 +1,4 @@
-extends RefCounted  # Ändere zu RefCounted, da wir keinen eigenen Node mehr erstellen
+extends RefCounted
 
 class_name ArangoConnection
 

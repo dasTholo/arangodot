@@ -81,3 +81,23 @@ func _ready():
 	for person in all_persons:
 		print(person)
 	
+	# change database
+	var md_t = client.use_database("medictask")
+
+	var person_collection_mdt = await md_t.create_collection("persons", false)
+	
+	var alice_data_mdt = {
+		"name": "Alice",
+		"age": 30,
+		"hobbies": ["Lesen", "Programmieren"]
+	}
+	
+	var bob_data_mdt = {
+		"name": "Bob",
+		"age": 32,
+		"hobbies": ["Sport", "Kochen"]
+	}
+	var alice_mdt = await client.create_vertex("persons", alice_data)
+	var bob_mdt = await client.create_vertex("persons", bob_data)
+	print("Alice erstellt: ", alice_mdt)
+	print("Bob erstellt: ", bob_mdt)
