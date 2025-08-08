@@ -7,6 +7,7 @@ var database: ArangoDatabase
 var documents: Array = []
 
 func _init(collection_name: String, db: ArangoDatabase):
+	print_debug("ArangoCollection ist not implemented yet")
 	self.collection_name = collection_name
 	database = db
 

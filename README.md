@@ -18,9 +18,20 @@ Arangodot is a GDScript addon for Godot 4.4 that provides an interface between G
 
 ## Installation
 
+
 1. Clone the repository or download the ZIP file.
 2. Place the `arangodot` folder into the `addons` directory of your Godot project.
-3. Enable the plugin in the Godot editor by navigating to `Project` -> `Project Settings` -> `Plugins` and toggling the Arangodot plugin to "Active".
+3. Copy the provided `.env-example` file (found in `addons/dotenv/examples/example.env`) to your project root and rename it to `.env`.
+4. Fill in your ArangoDB connection details in the `.env` file. Example:
+
+```env
+HOST=http://localhost:8529
+USERNAME=your_username
+PASSWORD=your_password
+DATABASE=your_database
+```
+
+5. Enable the plugin in the Godot editor by navigating to `Project` -> `Project Settings` -> `Plugins` and toggling the Arangodot plugin to "Active".
 
 ## Usage
 

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcvkxrb47p6w3"]
+
+[ext_resource type="Script" uid="uid://dnfwimu7vpn2" path="res://demo/examples/graph_example.gd" id="1_5oa3m"]
+
+[node name="GraphTest" type="Node"]
+script = ExtResource("1_5oa3m")

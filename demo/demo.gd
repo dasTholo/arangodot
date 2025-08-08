@@ -1,13 +1,13 @@
 extends Node
 
-# Diese Demo zeigt die Funktionalität des Arangodot-Plugins mit der neuen API-Struktur
+# This demo shows the functionality of the Arangodot plugin with the new API structure
 
 func _ready():
-	print("Starte ArangoDB Demo Pull...")
+	print("Starting ArangoDB Demo Pull...")
 	
-	# Hole den existierenden HTTPRequest-Node
+	# Get the existing HTTPRequest node
 	
-	# Initialisiere den ArangoDB-Client und stelle eine Verbindung her
+	# Initialize the ArangoDB client and connect
 	Dotenv.load_('res://.env', false, false)
 	var host = OS.get_environment("HOST")
 	var username = OS.get_environment("USERNAME")
@@ -18,48 +18,48 @@ func _ready():
 	var http_req = HTTPRequest.new()
 	add_child(http_req)
 	var client = await ArangoClient.new(host, username, password, http_req)
-	var sucess = client.connection.is_authenticated()
-	if sucess:
-		print("juhuu")
+	var success = client.connection.is_authenticated()
+	if success:
+		print("Yay!")
 	
-	# Eine Datenbank auswählen
+	# Select a database
 	var db = client.use_database(database)
 	
-	# Eine Vertex-Collection erstellen (falls sie noch nicht existiert)
-	var person_collection_result = await db.create_collection("persons", false)  # false = Dokument/Vertex-Collection
-	print("Persons Collection erstellt/geöffnet: ", person_collection_result)
+	# Create a vertex collection (if it does not exist yet)
+	var person_collection_result = await db.create_collection("persons", false)  # false = Document/Vertex Collection
+	print("Persons collection created/opened: ", person_collection_result)
 	
-	# Eine Edge-Collection erstellen
-	var friendship_collection_result = await db.create_collection("friendships", true)  # true = Edge-Collection
-	print("Friendship Edge-Collection erstellt/geöffnet: ", friendship_collection_result)
+	# Create an edge collection
+	var friendship_collection_result = await db.create_collection("friendships", true)  # true = Edge Collection
+	print("Friendship edge collection created/opened: ", friendship_collection_result)
 	
-	# Vertex-Daten erstellen
+	# Create vertex data
 	var alice_data = {
 		"name": "Alice",
 		"age": 30,
-		"hobbies": ["Lesen", "Programmieren"]
+		"hobbies": ["Reading", "Programming"]
 	}
 	
 	var bob_data = {
 		"name": "Bob",
 		"age": 32,
-		"hobbies": ["Sport", "Kochen"]
+		"hobbies": ["Sports", "Cooking"]
 	}
 	
-	# Vertices in die Collection einfügen
+	# Insert vertices into the collection
 	var alice = await client.create_vertex("persons", alice_data)
 	var bob = await client.create_vertex("persons", bob_data)
 	
-	print("Alice erstellt: ", alice)
-	print("Bob erstellt: ", bob)
+	print("Alice created: ", alice)
+	print("Bob created: ", bob)
 	
-	# Erstelle einen ArangoVertex für einfacheren Zugriff
+	# Create an ArangoVertex for easier access
 	var alice_vertex = ArangoVertex.new("persons", alice)
 	var bob_vertex = ArangoVertex.new("persons", bob)
 	
-	print("Alice-Key: ", alice_vertex.get_key())
-	print("Bob-Key: ", bob_vertex.get_key())
-	# Eine Kante zwischen den Vertices erstellen
+	print("Alice key: ", alice_vertex.get_key())
+	print("Bob key: ", bob_vertex.get_key())
+	# Create an edge between the vertices
 	var friendship = {
 		"since": 2023,
 		"strength": "strong"
@@ -71,33 +71,34 @@ func _ready():
 		"persons/" + bob["_key"], 
 		friendship
 	)
-	print("Freundschaft erstellt: ", edge_result)
+	print("Friendship created: ", edge_result)
 	
-	# Einige Abfragen durchführen
+	# Perform some queries
 	
-	# Alle Personen abfragen
+	# Query all persons
 	var all_persons = await client.get_vertices("persons")
-	print("Alle Personen:")
+	print("All persons:")
 	for person in all_persons:
 		print(person)
 	
 	# change database
 	var md_t = client.use_database("medictask")
 
-	var person_collection_mdt = await md_t.create_collection("persons", false)
+	var person_collection_mdt = await md_t.create_collection("persons2", false)
 	
+
 	var alice_data_mdt = {
 		"name": "Alice",
 		"age": 30,
-		"hobbies": ["Lesen", "Programmieren"]
+		"hobbies": ["Reading", "Programming"]
 	}
 	
 	var bob_data_mdt = {
 		"name": "Bob",
 		"age": 32,
-		"hobbies": ["Sport", "Kochen"]
+		"hobbies": ["Sports", "Cooking"]
 	}
-	var alice_mdt = await client.create_vertex("persons", alice_data)
-	var bob_mdt = await client.create_vertex("persons", bob_data)
-	print("Alice erstellt: ", alice_mdt)
-	print("Bob erstellt: ", bob_mdt)
+	var alice_mdt = await client.create_vertex("persons2", alice_data)
+	var bob_mdt = await client.create_vertex("persons2", bob_data)
+	print("Alice at other DB created: ", alice_mdt)
+	print("Bob at other DB created: ", bob_mdt)

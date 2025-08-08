@@ -6,78 +6,91 @@ The Arangodot plugin provides a seamless interface for interacting with ArangoDB
 
 ## Getting Started
 
-To use collections in Arangodot, you first need to establish a connection to your ArangoDB instance. Ensure that you have the `ArangoConnection` and `ArangoDatabase` classes set up correctly.
+To use collections in Arangodot, you first need to establish a connection to your ArangoDB instance using the `ArangoClient` class. The following examples show how to interact with collections and documents using the recommended API.
 
 ### Establishing a Connection
 
 ```gdscript
+Dotenv.load_('res://.env', false, false)
+var host = OS.get_environment("HOST")
+var username = OS.get_environment("USERNAME")
+var password = OS.get_environment("PASSWORD")
+var database = OS.get_environment("DATABASE")
+
 var http_req = HTTPRequest.new()
 add_child(http_req)
 var client = await ArangoClient.new(host, username, password, http_req)
-var sucess = client.connection.is_authenticated()
+var success = client.connection.is_authenticated()
+if success:
+	print("Connected successfully!")
 ```
 
 ### Creating a Collection
 
-To create a new collection, you can use the `ArangoCollection` class.
+To create a new collection, use the `create_collection` method on the database object:
 
 ```gdscript
-var db = client.use_database("oepy_dialog")
-
-# Eine Vertex-Collection erstellen (falls sie noch nicht existiert)
-var person_collection_result = await db.create_collection("persons", false)  # false = Dokument/Vertex-Collection
-print("Persons Collection erstellt/geöffnet: ", person_collection_result)
+var db = client.use_database(database)
+# Create a vertex/document collection (if it does not exist yet)
+var person_collection_result = await db.create_collection("persons", false)  # false = Document/Vertex Collection
+print("Persons collection created/opened: ", person_collection_result)
+# Create an edge collection
+var friendship_collection_result = await db.create_collection("friendships", true)  # true = Edge Collection
+print("Friendship edge collection created/opened: ", friendship_collection_result)
 ```
 
 ### Adding Documents
 
-You can add documents to your collection using the `ArangoDocument` class.
+You can add documents (vertices) to your collection using the `create_vertex` method on the client:
 
 ```gdscript
-var document = ArangoDocument.new()
-document.set_data({"name": "John Doe", "age": 30})
+var alice_data = {
+	"name": "Alice",
+	"age": 30,
+	"hobbies": ["Reading", "Programming"]
+}
 
-if document.save(collection):
-	print("Document added successfully")
-else:
-	print("Failed to add document")
+var bob_data = {
+	"name": "Bob",
+	"age": 32,
+	"hobbies": ["Sports", "Cooking"]
+}
+
+var alice = await client.create_vertex("persons", alice_data)
+var bob = await client.create_vertex("persons", bob_data)
+print("Alice created: ", alice)
+print("Bob created: ", bob)
 ```
 
 ### Retrieving Documents
 
-To retrieve documents from a collection, you can use the `ArangoQuery` class.
+To retrieve all documents (vertices) from a collection, use the `get_vertices` method:
 
 ```gdscript
-var query = ArangoQuery.new()
-query.set_query("FOR doc IN my_collection RETURN doc")
-
-var results = query.execute(connection)
-for result in results:
-	print(result)
+var all_persons = await client.get_vertices("persons")
+print("All persons:")
+for person in all_persons:
+	print(person)
 ```
 
 ### Updating Documents
 
-To update an existing document, you can modify its data and save it again.
+document.set_data({"_key": "document_key", "name": "Jane Doe", "age": 31})
+To update an existing document, use the `update_vertex` method:
 
 ```gdscript
-document.set_data({"_key": "document_key", "name": "Jane Doe", "age": 31})
-
-if document.update(collection):
-	print("Document updated successfully")
-else:
-	print("Failed to update document")
+alice_data["age"] = 31
+var updated_alice = await client.update_vertex("persons", alice["_key"], alice_data)
+print("Alice updated: ", updated_alice)
 ```
 
 ### Deleting Documents
 
-To delete a document from a collection, use the `delete` method.
+To delete a document from a collection, use the `delete_vertex` method:
 
 ```gdscript
-if document.delete(collection):
-	print("Document deleted successfully")
-else:
-	print("Failed to delete document")
+var delete_result = await client.delete_vertex("persons", alice["_key"])
+print("Alice deleted: ", delete_result)
 ```
 
 ## Conclusion

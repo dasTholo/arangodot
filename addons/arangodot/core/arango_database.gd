@@ -6,7 +6,7 @@ var client: ArangoClient
 var name: String
 var connection: ArangoConnection
 
-# Konstruktor zum Initialisieren der Datenbank
+ # Constructor to initialize the database
 func _init(connection: ArangoConnection, database_name: String) -> void:
 	self.connection = connection
 	self.name = database_name
@@ -15,7 +15,7 @@ func _init(connection: ArangoConnection, database_name: String) -> void:
 func set_client(client: ArangoClient) -> void:
 	self.client = client
 
-# Methode zum Erstellen einer neuen Collection
+ # Method to create a new collection
 func create_collection(collection_name: String, edge: bool = false) -> Dictionary:
 	var url = "/_api/collection"
 	var data = {
@@ -24,12 +24,12 @@ func create_collection(collection_name: String, edge: bool = false) -> Dictionar
 	}
 	return await self.connection.send_request(url, "POST", data)
 
-# Methode zum Löschen einer Collection
+ # Method to delete a collection
 func drop_collection(collection_name: String) -> Dictionary:
 	var url = "/_api/collection/" + collection_name
 	return await self.connection.send_request(url, "DELETE")
 
-# Methode zum Auflisten aller Collections
+ # Method to list all collections
 func list_collections() -> Array:
 	var url = "/_api/collection"
 	var result = await self.connection.send_request(url, "GET")
@@ -40,7 +40,7 @@ func list_collections() -> Array:
 		return result["result"]
 	return []
 
-# Methode zum Erstellen eines Graphen
+ # Method to create a graph
 func create_graph(graph_name: String, edge_definitions: Array) -> Dictionary:
 	var url = "/_api/gharial"
 	var data = {
@@ -49,12 +49,12 @@ func create_graph(graph_name: String, edge_definitions: Array) -> Dictionary:
 	}
 	return await self.connection.send_request(url, "POST", data)
 
-# Methode zum Löschen eines Graphen
+ # Method to delete a graph
 func drop_graph(graph_name: String) -> Dictionary:
 	var url = "/_api/gharial/" + graph_name
 	return await self.connection.send_request(url, "DELETE")
 
-# Methode zum Auflisten aller Graphen
+ # Method to list all graphs
 func list_graphs() -> Array:
 	var url = "/_api/gharial"
 	var result = await self.connection.send_request(url, "GET")
@@ -62,7 +62,7 @@ func list_graphs() -> Array:
 		return result["graphs"]
 	return []
 
-# Methode zum Ausführen einer AQL-Abfrage
+ # Method to execute an AQL query
 func query(query_str: String, bind_vars: Dictionary = {}) -> ArangoQuery:
 	var query = ArangoQuery.new(self.client)
 	query.set_query(query_str)
